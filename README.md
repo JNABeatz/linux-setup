@@ -1,5 +1,7 @@
 # linux-setup
 
+[![Test on Debian & Ubuntu](https://github.com/JNABeatz/linux-setup/actions/workflows/test.yml/badge.svg)](https://github.com/JNABeatz/linux-setup/actions/workflows/test.yml)
+
 Repositorio personal para dejar configurado automáticamente cualquier sistema **Debian o derivado** (Debian, Ubuntu, Linux Mint, Pop!_OS, Kali, MX Linux, Raspberry Pi OS, etc.) nada más instalarlo.
 
 ## Estructura

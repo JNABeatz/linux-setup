@@ -1,0 +1,96 @@
+name: Test linux-setup on Debian & Ubuntu
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Validar sintaxis Bash y estructura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comprobar sintaxis de scripts
+        run: |
+          bash -n bootstrap.sh
+          bash -n install.sh
+          bash -n scripts/setup-kitty.sh
+          bash -n scripts/setup-desktop.sh
+          awk '/^cat > "\$ROOT_SCRIPT" <<'\''ROOT_EOF'\''$/{flag=1;next}/^ROOT_EOF$/{flag=0}flag' scripts/setup-kitty.sh | bash -n
+
+      - name: Comprobar archivos de configuración requeridos
+        run: |
+          test -f config/kitty/kitty.conf
+          test -f config/zsh/.zshrc
+          test -f config/zsh/.p10k.zsh
+
+  test-containers:
+    name: Instalación limpia (${{ matrix.image }})
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - debian:bullseye
+          - debian:bookworm
+          - debian:trixie
+          - ubuntu:22.04
+          - ubuntu:24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Probar install.sh en contenedor limpio (${{ matrix.image }})
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/workspace:ro" \
+            "${{ matrix.image }}" \
+            bash -lc '
+              set -euo pipefail
+              export DEBIAN_FRONTEND=noninteractive
+
+              apt-get update -qq
+              apt-get install -y sudo util-linux >/dev/null
+
+              useradd -m -s /bin/bash testuser
+              echo "testuser ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/testuser
+              chmod 440 /etc/sudoers.d/testuser
+
+              cp -a /workspace /home/testuser/linux-setup
+              chown -R testuser:testuser /home/testuser/linux-setup
+
+              su - testuser -c "cd ~/linux-setup && ./install.sh"
+
+              echo "=== Verificaciones ==="
+              command -v kitty >/dev/null
+              command -v zsh >/dev/null
+              command -v git >/dev/null
+              command -v curl >/dev/null
+
+              ZSH_PATH="$(command -v zsh)"
+              test "$(getent passwd testuser | cut -d: -f7)" = "$ZSH_PATH"
+              test "$(getent passwd root | cut -d: -f7)" = "$ZSH_PATH"
+              readlink -f /etc/alternatives/x-terminal-emulator | grep -q "/kitty$"
+
+              for home_dir in /home/testuser /root; do
+                test -f "$home_dir/.zshrc"
+                test -f "$home_dir/.p10k.zsh"
+                test -f "$home_dir/.oh-my-zsh/custom/themes/powerlevel10k/powerlevel10k.zsh-theme"
+                test -f "$home_dir/.oh-my-zsh/custom/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+                test -f "$home_dir/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+              done
+
+              test -f /home/testuser/.config/kitty/kitty.conf
+              grep -q "^XKBLAYOUT=\"es\"" /etc/default/keyboard
+              grep -q "^XKBVARIANT=\"winkeys\"" /etc/default/keyboard
+
+              # Verificar que zsh carga .zshrc + .p10k.zsh + plugins sin errores
+              su - testuser -c "script -qec \"zsh -ic '\''whence -w showip'\''\" /dev/null" | grep -q "function"
+              script -qec "zsh -ic '\''whence -w showip'\''" /dev/null | grep -q "function"
+              echo "OK en ${{ matrix.image }}"
+            '

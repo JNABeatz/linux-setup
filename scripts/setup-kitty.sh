@@ -119,6 +119,20 @@ export DEBIAN_FRONTEND=noninteractive
 echo "[INFO] Actualizando índices de APT..."
 apt-get update -qq
 
+if ! apt-cache show kitty &>/dev/null && grep -qiE '^ID=ubuntu' /etc/os-release 2>/dev/null; then
+  echo "[INFO] Habilitando repositorio universe en Ubuntu..."
+  if [[ -f /etc/apt/sources.list.d/ubuntu.sources ]]; then
+    sed -i -E '/^Components:/ {/universe/! s/$/ universe/}' /etc/apt/sources.list.d/ubuntu.sources || true
+  fi
+  if [[ -f /etc/apt/sources.list ]]; then
+    sed -i -E '/^deb / {/universe/! s/$/ universe/}' /etc/apt/sources.list || true
+  fi
+  if command -v add-apt-repository &>/dev/null; then
+    add-apt-repository -y universe || true
+  fi
+  apt-get update -qq
+fi
+
 echo "[INFO] Instalando paquetes base (kitty, zsh, git, curl, ca-certificates)..."
 apt-get install -y kitty zsh git curl ca-certificates
 
@@ -156,7 +170,7 @@ if [[ -n "$ZSH_PATH" ]]; then
     if id "$u" &>/dev/null; then
       CURRENT_SHELL="$(getent passwd "$u" | cut -d: -f7 || true)"
       if [[ "$CURRENT_SHELL" != "$ZSH_PATH" ]]; then
-        chsh -s "$ZSH_PATH" "$u"
+        chsh -s "$ZSH_PATH" "$u" || usermod -s "$ZSH_PATH" "$u"
       fi
     fi
   done
