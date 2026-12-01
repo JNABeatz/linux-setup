@@ -36,11 +36,12 @@ jobs:
       fail-fast: false
       matrix:
         image:
-          - debian:bullseye
           - debian:bookworm
           - debian:trixie
+          - debian:forky
           - ubuntu:22.04
           - ubuntu:24.04
+          - ubuntu:26.04
 
     steps:
       - uses: actions/checkout@v4
