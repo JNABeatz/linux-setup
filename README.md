@@ -20,7 +20,7 @@ linux-setup/
 ## Uso en un Linux nuevo
 
 ```bash
-git clone <URL-de-tu-repo> ~/linux-setup
+git clone https://github.com/JNABeatz/linux-setup.git ~/linux-setup
 cd ~/linux-setup
 ./install.sh
 ```
