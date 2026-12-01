@@ -278,39 +278,6 @@ if has_schema "org.gnome.desktop.default-applications.terminal"; then
     run_gsettings set org.gnome.desktop.default-applications.terminal exec 'kitty' || true
     run_gsettings set org.gnome.desktop.default-applications.terminal exec-arg '--' || true
   fi
-
-  if has_schema "org.gnome.settings-daemon.plugins.media-keys" && command -v python3 &>/dev/null; then
-    python3 - <<'PY_SHORTCUT' 2>/dev/null || true
-import ast, subprocess
-
-def gget(schema, key):
-    return subprocess.check_output(["gsettings", "get", schema, key], text=True).strip()
-
-def gset(schema, key, val):
-    subprocess.check_call(["gsettings", "set", schema, key, val])
-
-schema_mk = "org.gnome.settings-daemon.plugins.media-keys"
-raw = gget(schema_mk, "custom-keybindings")
-paths = [] if raw.startswith("@as") else ast.literal_eval(raw)
-
-for p in paths:
-    s = f"org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:{p}"
-    if gget(s, "command").strip("'") == "kitty" and gget(s, "binding").strip("'") == "<Super>Return":
-        raise SystemExit(0)
-
-idx = 0
-while f"/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom{idx}/" in paths:
-    idx += 1
-
-new_path = f"/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom{idx}/"
-paths.append(new_path)
-s = f"org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:{new_path}"
-gset(s, "name", "'Abrir Kitty'")
-gset(s, "command", "'kitty'")
-gset(s, "binding", "'<Super>Return'")
-gset(schema_mk, "custom-keybindings", str(paths))
-PY_SHORTCUT
-  fi
 fi
 
 # 4c. Cinnamon (Linux Mint / Debian Cinnamon)
