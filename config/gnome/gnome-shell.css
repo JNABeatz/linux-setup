@@ -70,7 +70,7 @@
   box-shadow: inset 0 0 0 1000px rgba(74, 134, 194, 0.52);
 }
 
-/* Menús desplegables y Quick Settings en azul oscuro a juego */
+/* Menús desplegables, Quick Settings y submenús (corrige texto negro sobre fondo oscuro) */
 .popup-menu-boxpointer,
 .candidate-popup-boxpointer {
   -arrow-border-radius: 16px;
@@ -79,13 +79,123 @@
   -arrow-border-width: 1px;
 }
 
-.quick-toggle:checked,
-.quick-menu-toggle .quick-toggle:checked {
-  background-color: #336393;
-  color: #ffffff;
+.popup-menu-content,
+.quick-settings {
+  background-color: rgba(18, 34, 52, 0.94) !important;
+  color: #e6eef8 !important;
+  border: 1px solid rgba(74, 134, 194, 0.35);
 }
 
-/* Dock inferior traslúcido con borde sutil azul */
+.popup-menu .popup-menu-item,
+.popup-menu .popup-menu-item StLabel,
+.popup-menu .popup-inactive-menu-item {
+  color: #e6eef8 !important;
+}
+
+.popup-menu .popup-menu-item:hover,
+.popup-menu .popup-menu-item:focus,
+.popup-menu .popup-menu-item.selected {
+  background-color: rgba(51, 99, 147, 0.42) !important;
+  color: #ffffff !important;
+}
+
+.popup-menu .popup-menu-item:active {
+  background-color: rgba(74, 134, 194, 0.52) !important;
+  color: #ffffff !important;
+}
+
+.popup-menu .popup-menu-item:checked,
+.popup-menu .popup-menu-item:checked:hover,
+.popup-menu .popup-menu-item:checked:focus,
+.popup-menu .popup-menu-item:checked.selected,
+.popup-menu .popup-menu-item:checked:active {
+  background-color: rgba(51, 99, 147, 0.48) !important;
+  color: #ffffff !important;
+}
+
+.popup-menu .popup-sub-menu {
+  background-color: rgba(13, 25, 39, 0.92) !important;
+  color: #e6eef8 !important;
+}
+
+.popup-menu .popup-sub-menu .popup-menu-item,
+.popup-menu .popup-sub-menu .popup-menu-item StLabel {
+  color: #e6eef8 !important;
+}
+
+.popup-menu .popup-sub-menu .popup-menu-item:hover,
+.popup-menu .popup-sub-menu .popup-menu-item:focus,
+.popup-menu .popup-sub-menu .popup-menu-item.selected,
+.popup-menu .popup-sub-menu .popup-menu-item:active {
+  background-color: rgba(51, 99, 147, 0.45) !important;
+  color: #ffffff !important;
+}
+
+.quick-toggle-menu,
+.quick-toggle-menu:insensitive {
+  background-color: rgba(14, 27, 42, 0.96) !important;
+  color: #e6eef8 !important;
+  border: 1px solid rgba(74, 134, 194, 0.35) !important;
+}
+
+.quick-toggle-menu .header .title,
+.quick-toggle-menu .header .subtitle {
+  color: #e6eef8 !important;
+}
+
+.quick-toggle-menu .header .icon {
+  background-color: rgba(51, 99, 147, 0.35) !important;
+  color: #e6eef8 !important;
+}
+
+.quick-toggle-menu .header .icon.active {
+  background-color: #336393 !important;
+  color: #ffffff !important;
+}
+
+.quick-toggle-menu .popup-menu-item,
+.quick-toggle-menu .popup-menu-item StLabel,
+.quick-toggle-menu .popup-menu-item > StIcon {
+  color: #e6eef8 !important;
+}
+
+.quick-toggle-menu .popup-menu-item:focus,
+.quick-toggle-menu .popup-menu-item:hover,
+.quick-toggle-menu .popup-menu-item.selected,
+.quick-toggle-menu .popup-menu-item:active {
+  color: #ffffff !important;
+  background-color: rgba(51, 99, 147, 0.45) !important;
+}
+
+.quick-toggle-menu .popup-menu-item:insensitive,
+.quick-toggle-menu .popup-menu-item:insensitive StLabel {
+  color: rgba(230, 238, 248, 0.4) !important;
+}
+
+.quick-toggle-menu .popup-separator-menu-item-separator,
+.popup-menu .popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: rgba(74, 134, 194, 0.25) !important;
+}
+
+.quick-toggle:checked,
+.quick-menu-toggle .quick-toggle:checked,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked {
+  background-color: #336393 !important;
+  color: #ffffff !important;
+}
+
+.quick-toggle:checked:hover,
+.quick-menu-toggle .quick-toggle:checked:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
+  background-color: #4279b0 !important;
+  color: #ffffff !important;
+}
+
+/* Dock inferior completamente transparente */
+#dashtodockContainer,
+#dashtodockContainer #dash,
 #dashtodockContainer #dash .dash-background {
-  border: 1px solid rgba(74, 134, 194, 0.35);
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }

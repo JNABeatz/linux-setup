@@ -155,6 +155,7 @@ gset_ext "user-theme@gnome-shell-extensions.gcampax.github.com" org.gnome.shell.
 
 info "Configurando Blur my Shell..."
 gset_ext "blur-my-shell@aunetx" org.gnome.shell.extensions.blur-my-shell.panel blur false
+gset_ext "blur-my-shell@aunetx" org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur false
 gset_ext "blur-my-shell@aunetx" org.gnome.shell.extensions.blur-my-shell.applications blur true
 gset_ext "blur-my-shell@aunetx" org.gnome.shell.extensions.blur-my-shell.applications enable-all false
 gset_ext "blur-my-shell@aunetx" org.gnome.shell.extensions.blur-my-shell.applications whitelist "['kitty']"
@@ -200,15 +201,14 @@ gset_ext "compiz-windows-effect@hermes83.github.com" org.gnome.shell.extensions.
 gset_ext "compiz-windows-effect@hermes83.github.com" org.gnome.shell.extensions.com.github.hermes83.compiz-windows-effect maximize-effect false
 gset_ext "compiz-windows-effect@hermes83.github.com" org.gnome.shell.extensions.com.github.hermes83.compiz-windows-effect resize-effect false
 
-info "Configurando Dash to Dock traslúcido..."
+info "Configurando Dash to Dock completamente transparente..."
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock dock-position 'BOTTOM'
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock extend-height false
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock dock-fixed false
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock autohide true
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED'
-gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock custom-background-color true
-gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock background-color '#122234'
-gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock background-opacity 0.25
+gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock custom-background-color false
+gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock background-opacity 0.0
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock running-indicator-style 'DOTS'
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock custom-theme-customize-running-dots true
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color '#5d99d6'
