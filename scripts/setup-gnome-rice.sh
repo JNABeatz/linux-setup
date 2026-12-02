@@ -216,6 +216,8 @@ gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock running-indicator-style 'DOTS'
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock custom-theme-customize-running-dots true
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color '#5d99d6'
+gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock hot-keys false
+gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock shortcut "[]"
 
 # Activar extensiones en dconf preservando utilidades que ya tuviera el usuario
 python3 - <<'PY_EXT' 2>/dev/null || true
