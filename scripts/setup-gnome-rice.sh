@@ -121,6 +121,7 @@ EXTENSIONS=(
   "just-perfection-desktop@just-perfection"
   "burn-my-windows@schneegans.github.com"
   "compiz-windows-effect@hermes83.github.com"
+  "topbar-all-monitors@fa8i.github.io"
   "dash-to-dock@micxgx.gmail.com"
 )
 
@@ -201,7 +202,10 @@ gset_ext "compiz-windows-effect@hermes83.github.com" org.gnome.shell.extensions.
 gset_ext "compiz-windows-effect@hermes83.github.com" org.gnome.shell.extensions.com.github.hermes83.compiz-windows-effect maximize-effect false
 gset_ext "compiz-windows-effect@hermes83.github.com" org.gnome.shell.extensions.com.github.hermes83.compiz-windows-effect resize-effect false
 
-info "Configurando Dash to Dock completamente transparente..."
+info "Configurando Dash to Dock y sincronización en todas las pantallas..."
+gsettings set org.gnome.mutter workspaces-only-on-primary false || true
+gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock multi-monitor true
+gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock isolate-monitors false
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock dock-position 'BOTTOM'
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock extend-height false
 gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock dock-fixed false
@@ -225,6 +229,7 @@ wanted_enable = [
     "just-perfection-desktop@just-perfection",
     "burn-my-windows@schneegans.github.com",
     "compiz-windows-effect@hermes83.github.com",
+    "topbar-all-monitors@fa8i.github.io",
     "dash-to-dock@micxgx.gmail.com",
 ]
 wanted_disable = [
