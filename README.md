@@ -9,16 +9,21 @@ Repositorio personal para dejar configurado automáticamente cualquier sistema *
 ```text
 linux-setup/
 ├── bootstrap.sh               # Arranque en 1 comando (instala git/curl, clona y ejecuta)
-├── install.sh                 # Script principal (--only-terminal / --only-desktop)
+├── install.sh                 # Script principal (--rice / --only-terminal / --only-desktop / --only-rice)
 ├── scripts/
 │   ├── setup-kitty.sh         # Kitty + Zsh + OMZ + Powerlevel10k + terminal por defecto
-│   └── setup-desktop.sh       # Teclado español (es/winkeys) + Super+Enter y Super+E
+│   ├── setup-desktop.sh       # Teclado español (es/winkeys) + Super+Enter y Super+E
+│   └── setup-gnome-rice.sh    # Rice visual en GNOME (opcional, --rice / --only-rice)
 └── config/
     ├── kitty/
-    │   └── kitty.conf         # Configuración visual y de shell de Kitty
-    └── zsh/
-        ├── .zshrc             # Aliases, plugins y variables de entorno
-        └── .p10k.zsh          # Prompt de Powerlevel10k (incluye Git y root)
+    │   └── kitty.conf         # Configuración visual de Kitty (sin barra de título)
+    ├── zsh/
+    │   ├── .zshrc             # Aliases, plugins y variables de entorno
+    │   └── .p10k.zsh          # Prompt de Powerlevel10k (incluye Git y root)
+    └── gnome/
+        ├── gnome-shell.css    # Barra superior transparente, menús y dock traslúcido
+        ├── space-bar.css      # Puntitos y píldora azul de escritorios
+        └── burn-my-windows.conf # Efecto Glide sutil al abrir/cerrar ventanas
 ```
 
 ## Uso en un Linux recién instalado (sin `git`)
@@ -27,12 +32,19 @@ linux-setup/
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/JNABeatz/linux-setup/main/bootstrap.sh)"
 ```
 
+Si quieres instalar también el aspecto visual de GNOME (`--rice`):
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/JNABeatz/linux-setup/main/bootstrap.sh)" -- --rice
+```
+
 O clonando manualmente si ya tienes `git`:
 
 ```bash
 git clone https://github.com/JNABeatz/linux-setup.git ~/linux-setup
 cd ~/linux-setup
-./install.sh
+./install.sh          # Solo terminal + teclado + atajos (cualquier escritorio)
+./install.sh --rice   # Todo lo anterior + estética visual de GNOME
 ```
 
 También puedes ejecutar partes sueltas:
@@ -40,12 +52,13 @@ También puedes ejecutar partes sueltas:
 ```bash
 ./install.sh --only-terminal   # Útil para servidores o VMs sin escritorio
 ./install.sh --only-desktop    # Solo teclado español y atajos Super+Enter / Super+E
+./install.sh --only-rice       # Solo la estética visual en GNOME
 ```
 
 ## Qué configura
 
 ### Terminal (`scripts/setup-kitty.sh`)
-- **Kitty** como terminal por defecto en `x-terminal-emulator`, XDG (`xdg-terminals.list` / `xdg-mime`), GNOME, Cinnamon, MATE, XFCE, KDE Plasma, LXQt y variable `$TERMINAL`.
+- **Kitty** sin barra de título (`hide_window_decorations yes`), como terminal por defecto en `x-terminal-emulator`, XDG (`xdg-terminals.list` / `xdg-mime`), GNOME, Cinnamon, MATE, XFCE, KDE Plasma, LXQt y variable `$TERMINAL`.
 - **Zsh + Oh My Zsh + Powerlevel10k** para tu usuario **y para `root`** (`sudo su` / `su -`).
 - **Plugins**: `git`, `sudo`, `zsh-autosuggestions`, `zsh-syntax-highlighting`.
 - **Utilidades y aliases** (si están disponibles en APT): `bat`/`batcat`, `lsd`, `neovim`, `fonts-dejavu`, `fonts-powerline`, `fonts-font-awesome`, función `showip`.
@@ -56,3 +69,12 @@ También puedes ejecutar partes sueltas:
 - **Atajos globales** (multi-escritorio: GNOME, XFCE, Cinnamon, MATE y KDE Plasma):
   - `Super + Enter`: abrir **Kitty**.
   - `Super + E`: abrir el **explorador de archivos** detectado automáticamente (`nautilus`, `thunar`, `dolphin`, `nemo`, `caja`, `pcmanfm-qt` o `pcmanfm`).
+
+### Rice visual de GNOME (`scripts/setup-gnome-rice.sh`, con `--rice`)
+- Barra superior transparente con menús rápidos en azul oscuro (`Orchis-Hypr-Tokyo`).
+- **Space Bar** con puntitos y píldora activa en azul `#5d99d6`.
+- **Blur my Shell** con desenfoque dinámico detrás de Kitty.
+- **Rounded Window Corners Reborn** con esquinas de `14 px` y borde sutil azul de `1 px`.
+- **Just Perfection** (sin botón Actividades, animaciones a `0.6x`).
+- **Burn My Windows** (`Glide` sutil de `220 ms`) y **Compiz windows effect** suave al mover ventanas.
+- **Dash to Dock** traslúcido (`0.25`) con puntos indicadores en `#5d99d6`.

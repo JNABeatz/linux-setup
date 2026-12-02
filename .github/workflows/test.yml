@@ -20,6 +20,7 @@ jobs:
           bash -n install.sh
           bash -n scripts/setup-kitty.sh
           bash -n scripts/setup-desktop.sh
+          bash -n scripts/setup-gnome-rice.sh
           awk '/^cat > "\$ROOT_SCRIPT" <<'\''ROOT_EOF'\''$/{flag=1;next}/^ROOT_EOF$/{flag=0}flag' scripts/setup-kitty.sh | bash -n
 
       - name: Comprobar archivos de configuración requeridos
@@ -27,6 +28,9 @@ jobs:
           test -f config/kitty/kitty.conf
           test -f config/zsh/.zshrc
           test -f config/zsh/.p10k.zsh
+          test -f config/gnome/gnome-shell.css
+          test -f config/gnome/space-bar.css
+          test -f config/gnome/burn-my-windows.conf
 
   test-containers:
     name: Instalación limpia (${{ matrix.image }})

@@ -1,0 +1,91 @@
+@import url("../../Orchis-Dark/gnome-shell/gnome-shell.css");
+
+/* Barra superior sin fondo (elementos flotando directamente sobre el escritorio) */
+#panel,
+#panel.solid,
+#panel:overview,
+#panel.unlock-screen,
+#panel.login-screen,
+#panel #panelLeft,
+#panel #panelCenter,
+#panel #panelRight,
+#panel:overview #panelLeft,
+#panel:overview #panelCenter,
+#panel:overview #panelRight {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#panel {
+  margin: 6px 12px 0 12px;
+  height: 36px;
+}
+
+#panel #panelLeft,
+#panel #panelCenter,
+#panel #panelRight {
+  padding: 0 2px;
+  spacing: 4px;
+}
+
+#panel .panel-button {
+  color: #e6eef8;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+#panel .panel-button:hover {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1000px rgba(51, 99, 147, 0.42);
+  color: #ffffff;
+}
+
+#panel .panel-button:hover.clock-display {
+  box-shadow: none;
+}
+
+#panel .panel-button:hover.clock-display .clock {
+  box-shadow: inset 0 0 0 1000px rgba(51, 99, 147, 0.42);
+}
+
+#panel .panel-button:active,
+#panel .panel-button:checked,
+#panel .panel-button:focus {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1000px rgba(74, 134, 194, 0.52);
+  color: #ffffff;
+}
+
+#panel .panel-button:active.clock-display,
+#panel .panel-button:checked.clock-display,
+#panel .panel-button:focus.clock-display {
+  box-shadow: none;
+}
+
+#panel .panel-button:active.clock-display .clock,
+#panel .panel-button:checked.clock-display .clock,
+#panel .panel-button:focus.clock-display .clock {
+  box-shadow: inset 0 0 0 1000px rgba(74, 134, 194, 0.52);
+}
+
+/* Menús desplegables y Quick Settings en azul oscuro a juego */
+.popup-menu-boxpointer,
+.candidate-popup-boxpointer {
+  -arrow-border-radius: 16px;
+  -arrow-background-color: rgba(18, 34, 52, 0.94);
+  -arrow-border-color: rgba(74, 134, 194, 0.45);
+  -arrow-border-width: 1px;
+}
+
+.quick-toggle:checked,
+.quick-menu-toggle .quick-toggle:checked {
+  background-color: #336393;
+  color: #ffffff;
+}
+
+/* Dock inferior traslúcido con borde sutil azul */
+#dashtodockContainer #dash .dash-background {
+  border: 1px solid rgba(74, 134, 194, 0.35);
+}
