@@ -21,6 +21,7 @@ jobs:
           bash -n scripts/setup-kitty.sh
           bash -n scripts/setup-desktop.sh
           bash -n scripts/setup-gnome-rice.sh
+          bash -n scripts/setup-gdm-rice.sh
           awk '/^cat > "\$ROOT_SCRIPT" <<'\''ROOT_EOF'\''$/{flag=1;next}/^ROOT_EOF$/{flag=0}flag' scripts/setup-kitty.sh | bash -n
 
       - name: Comprobar archivos de configuración requeridos

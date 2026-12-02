@@ -13,7 +13,8 @@ linux-setup/
 ├── scripts/
 │   ├── setup-kitty.sh         # Kitty + Zsh + OMZ + Powerlevel10k + terminal por defecto
 │   ├── setup-desktop.sh       # Teclado español (es/winkeys) + Super+Enter y Super+E
-│   └── setup-gnome-rice.sh    # Rice visual en GNOME (opcional, --rice / --only-rice)
+│   ├── setup-gnome-rice.sh    # Rice visual en GNOME (opcional, --rice / --only-rice)
+│   └── setup-gdm-rice.sh      # Pantalla de inicio de sesión GDM (opcional, --gdm / --only-gdm)
 └── config/
     ├── kitty/
     │   └── kitty.conf         # Configuración visual de Kitty (sin barra de título)
@@ -43,8 +44,9 @@ O clonando manualmente si ya tienes `git`:
 ```bash
 git clone https://github.com/JNABeatz/linux-setup.git ~/linux-setup
 cd ~/linux-setup
-./install.sh          # Solo terminal + teclado + atajos (cualquier escritorio)
-./install.sh --rice   # Todo lo anterior + estética visual de GNOME
+./install.sh                # Solo terminal + teclado + atajos (cualquier escritorio)
+./install.sh --rice         # Todo lo anterior + estética visual de GNOME
+./install.sh --rice --gdm   # Incluye también el tema de inicio de sesión GDM
 ```
 
 También puedes ejecutar partes sueltas:
@@ -53,6 +55,7 @@ También puedes ejecutar partes sueltas:
 ./install.sh --only-terminal   # Útil para servidores o VMs sin escritorio
 ./install.sh --only-desktop    # Solo teclado español y atajos Super+Enter / Super+E
 ./install.sh --only-rice       # Solo la estética visual en GNOME
+./install.sh --only-gdm        # Solo la pantalla de inicio de sesión (GDM)
 ```
 
 ## Qué configura
