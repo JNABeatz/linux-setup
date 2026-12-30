@@ -12,7 +12,6 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
 const API_BASE = 'http://127.0.0.1:8714';
-const PRESETS_PATH = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'antelope-ctl', 'presets.json']);
 
 function findLauncherPath() {
     const inPath = GLib.find_program_in_path('antelope-webui-launch');
@@ -48,41 +47,6 @@ const GAIN_RANGES = {
     line: [-6, 20],
     hiz: [0, 45],
 };
-
-const DEFAULT_PRESETS = [
-    {
-        name: 'Grabación',
-        buses: {
-            0: {level: 48, mute: false, dim: false},
-            1: {level: 18, mute: false, dim: false},
-            2: {level: 24, mute: false, dim: false},
-        },
-    },
-    {
-        name: 'Mezcla',
-        buses: {
-            0: {level: 18, mute: false, dim: false},
-            1: {level: 36, mute: false, dim: false},
-            2: {level: 96, mute: true, dim: false},
-        },
-    },
-    {
-        name: 'Cascos',
-        buses: {
-            0: {mute: true},
-            1: {level: 18, mute: false, dim: false},
-            2: {level: 24, mute: false, dim: false},
-        },
-    },
-    {
-        name: 'Silencio',
-        buses: {
-            0: {mute: true},
-            1: {mute: true},
-            2: {mute: true},
-        },
-    },
-];
 
 function formatBusDb(raw) {
     const v = Math.max(0, Math.min(96, Math.round(raw)));
@@ -135,30 +99,6 @@ function shortRouteLabel(label, ch) {
         .replace(/^OSCILLATOR\s*/i, 'Osc ');
 }
 
-function loadPresets() {
-    try {
-        const [ok, bytes] = GLib.file_get_contents(PRESETS_PATH);
-        if (ok && bytes) {
-            const data = JSON.parse(new TextDecoder().decode(bytes));
-            if (Array.isArray(data) && data.length > 0)
-                return data;
-        }
-    } catch {
-        // Fall through to defaults.
-    }
-    return DEFAULT_PRESETS;
-}
-
-function savePresets(presets) {
-    try {
-        const dir = GLib.path_get_dirname(PRESETS_PATH);
-        GLib.mkdir_with_parents(dir, 0o755);
-        GLib.file_set_contents(PRESETS_PATH, JSON.stringify(presets, null, 2));
-    } catch (err) {
-        logError(err, 'Failed to save Antelope presets');
-    }
-}
-
 const AntelopeIndicator = GObject.registerClass(
 class AntelopeIndicator extends PanelMenu.Button {
     _init(extension) {
@@ -186,7 +126,6 @@ class AntelopeIndicator extends PanelMenu.Button {
         this._mixPage = 0; // 0 = 1-8, 1 = 9-16
         this._mixerData = null;
         this._routeLabels = [];
-        this._presets = loadPresets();
 
         const box = new St.BoxLayout({
             style_class: 'antelope-panel-box',
@@ -327,14 +266,6 @@ class AntelopeIndicator extends PanelMenu.Button {
         });
         subItem.add_child(this._subtitleLabel);
         this.menu.addMenuItem(subItem);
-
-        // Presets row
-        this._addSectionTitle('PRESETS');
-        const presetItem = new PopupMenu.PopupBaseMenuItem({reactive: false, activate: false, can_focus: false});
-        this._presetRow = new St.BoxLayout({style_class: 'antelope-btn-row'});
-        presetItem.add_child(this._presetRow);
-        this.menu.addMenuItem(presetItem);
-        this._rebuildPresets();
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
@@ -499,67 +430,6 @@ class AntelopeIndicator extends PanelMenu.Button {
         }
 
         this.menu.addMenuItem(this._mixerSubMenu);
-    }
-
-    _rebuildPresets() {
-        this._presetRow.destroy_all_children();
-        for (const preset of this._presets.slice(0, 5)) {
-            this._presetRow.add_child(this._makePill(preset.name, () => this._applyPreset(preset)));
-        }
-        const saveBtn = this._makePill('+', () => this._saveCurrentAsPreset(), true);
-        saveBtn.accessible_name = 'Guardar preset actual';
-        this._presetRow.add_child(saveBtn);
-    }
-
-    _applyPreset(preset) {
-        if (!this._lastState?.online) {
-            this._showHint('Zen Go desconectada');
-            return;
-        }
-        const buses = preset.buses ?? {};
-        for (const [idStr, cfg] of Object.entries(buses)) {
-            const busId = Number(idStr);
-            if (!Number.isFinite(busId))
-                continue;
-            if (cfg.level !== undefined)
-                this._post('/api/bus', {bus: busId, level: Math.max(0, Math.min(96, Number(cfg.level)))}, false);
-            if (cfg.mute !== undefined)
-                this._post('/api/bus-toggle', {bus: busId, param: 'mute', on: Boolean(cfg.mute)}, false);
-            if (cfg.dim !== undefined)
-                this._post('/api/bus-toggle', {bus: busId, param: 'dim', on: Boolean(cfg.dim)}, false);
-        }
-        const channels = preset.channels ?? {};
-        for (const [chStr, cfg] of Object.entries(channels)) {
-            const chId = Number(chStr);
-            if (!Number.isFinite(chId))
-                continue;
-            if (cfg.mode)
-                this._post('/api/mode', {channel: chId, mode: modeKey(cfg.mode)}, false);
-            if (cfg.gain !== undefined)
-                this._post('/api/gain', {channel: chId, db: Number(cfg.gain)}, false);
-            // Safety: presets never turn +48V ON automatically.
-            if (cfg.phantom === false)
-                this._post('/api/toggle', {channel: chId, param: 'phantom', on: false}, false);
-        }
-        this._showHint(`Preset aplicado: ${preset.name}`, 1800);
-        this._scheduleRefresh(260);
-    }
-
-    _saveCurrentAsPreset() {
-        if (!this._lastState?.online)
-            return;
-        const customNum = this._presets.filter(p => String(p.name).startsWith('P')).length + 1;
-        const buses = {};
-        for (const b of this._lastState.buses ?? [])
-            buses[b.bus] = {level: b.level, mute: Boolean(b.mute), dim: Boolean(b.dim)};
-        const channels = {};
-        for (const ch of this._lastState.channels ?? [])
-            channels[ch.ch] = {mode: modeKey(ch.mode), gain: ch.gain};
-        const next = {name: `P${customNum}`, buses, channels};
-        this._presets = [...this._presets.slice(0, 4), next];
-        savePresets(this._presets);
-        this._rebuildPresets();
-        this._showHint(`Guardado como "${next.name}" (${PRESETS_PATH})`, 2800);
     }
 
     _addSectionTitle(text) {
