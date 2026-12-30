@@ -129,6 +129,20 @@ for ext in "${EXTENSIONS[@]}"; do
   install_gnome_ext "$ext" || true
 done
 
+# Instalar extensiones propias incluidas en config/gnome/extensions
+LOCAL_EXT_SRC="$REPO_ROOT/config/gnome/extensions"
+LOCAL_EXT_DST="$HOME/.local/share/gnome-shell/extensions"
+if [[ -d "$LOCAL_EXT_SRC" ]]; then
+  mkdir -p "$LOCAL_EXT_DST"
+  for ext_dir in "$LOCAL_EXT_SRC"/*/; do
+    [[ -d "$ext_dir" ]] || continue
+    ext_name="$(basename "$ext_dir")"
+    info "Instalando extensión propia $ext_name..."
+    rm -rf "$LOCAL_EXT_DST/$ext_name"
+    cp -a "$ext_dir" "$LOCAL_EXT_DST/$ext_name"
+  done
+fi
+
 # ------------------------------------------------------------------------------
 # 3. Aplicar ajustes de apariencia y extensiones
 # ------------------------------------------------------------------------------
@@ -221,8 +235,9 @@ gset_ext "dash-to-dock@micxgx.gmail.com" org.gnome.shell.extensions.dash-to-dock
 
 # Activar extensiones en dconf preservando utilidades que ya tuviera el usuario
 python3 - <<'PY_EXT' 2>/dev/null || true
-import ast, subprocess
+import ast, os, subprocess
 
+home = os.path.expanduser("~")
 wanted_enable = [
     "user-theme@gnome-shell-extensions.gcampax.github.com",
     "blur-my-shell@aunetx",
@@ -233,12 +248,18 @@ wanted_enable = [
     "compiz-windows-effect@hermes83.github.com",
     "topbar-all-monitors@fa8i.github.io",
     "dash-to-dock@micxgx.gmail.com",
+    "tray-drawer@jnabeatz.local",
 ]
+if os.path.isfile(os.path.join(home, ".config", "antelope-ctl", "webui.env")):
+    wanted_enable.append("antelope-control@jnabeatz.local")
+if os.path.isfile(os.path.join(home, ".local", "bin", "wiz")):
+    wanted_enable.append("wiz-control@jnabeatz.local")
 wanted_disable = [
     "dash-to-panel@jderose9.github.com",
     "arcmenu@arcmenu.com",
     "ubuntu-dock@ubuntu.com",
     "ding@rastersoft.com",
+    "focus-timer@focustimerhq.github.io",
 ]
 
 def read_list(path):

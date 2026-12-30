@@ -1,0 +1,74 @@
+.wiz-panel-box {
+    spacing: 5px;
+}
+
+.wiz-panel-icon-on {
+    color: #ffd54f;
+}
+
+.wiz-panel-icon-off {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.wiz-panel-label {
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.wiz-menu-box {
+    padding: 6px 14px;
+    spacing: 6px;
+}
+
+.wiz-subtitle {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85em;
+    padding: 0 14px 4px 14px;
+}
+
+.wiz-section-title {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 4px 14px 2px 14px;
+}
+
+.wiz-slider-row {
+    spacing: 8px;
+    padding: 4px 14px;
+    min-width: 260px;
+}
+
+.wiz-slider-pct {
+    min-width: 38px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.wiz-btn-row {
+    spacing: 6px;
+    padding: 3px 14px;
+}
+
+.wiz-pill-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.10);
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.wiz-pill-btn:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.wiz-swatch-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.wiz-swatch-btn:hover {
+    border: 2px solid #ffffff;
+}

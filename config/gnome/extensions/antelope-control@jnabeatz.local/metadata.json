@@ -1,0 +1,12 @@
+{
+  "uuid": "antelope-control@jnabeatz.local",
+  "name": "Antelope Control",
+  "description": "Widget de barra superior para controlar la Antelope Zen Go Synergy Core vía antelope-ctl",
+  "shell-version": [
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "version": 1
+}

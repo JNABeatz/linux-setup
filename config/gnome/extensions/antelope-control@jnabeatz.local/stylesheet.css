@@ -1,0 +1,107 @@
+.antelope-panel-box {
+    spacing: 5px;
+}
+
+.antelope-panel-icon-on {
+    color: #4dd0e1;
+}
+
+.antelope-panel-icon-dim {
+    color: #ffd54f;
+}
+
+.antelope-panel-icon-mute {
+    color: #ef5350;
+}
+
+.antelope-panel-icon-off {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.antelope-panel-label {
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.antelope-subtitle {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.85em;
+    padding: 2px 14px 4px 14px;
+}
+
+.antelope-section-title {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 5px 14px 2px 14px;
+}
+
+.antelope-strip-header {
+    padding: 2px 14px 0 14px;
+    spacing: 8px;
+}
+
+.antelope-strip-name {
+    font-size: 0.88em;
+    font-weight: 600;
+}
+
+.antelope-strip-value {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.82);
+    min-width: 54px;
+    text-align: right;
+}
+
+.antelope-slider-row {
+    spacing: 8px;
+    padding: 2px 14px 4px 14px;
+    min-width: 280px;
+}
+
+.antelope-btn-row {
+    spacing: 6px;
+    padding: 2px 14px 5px 14px;
+}
+
+.antelope-pill-btn {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.10);
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.antelope-pill-btn:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.antelope-pill-active {
+    background-color: rgba(77, 208, 225, 0.35);
+    color: #ffffff;
+}
+
+.antelope-pill-mute {
+    background-color: rgba(239, 83, 80, 0.72);
+    color: #ffffff;
+}
+
+.antelope-pill-dim {
+    background-color: rgba(255, 213, 79, 0.55);
+    color: #111111;
+}
+
+.antelope-pill-phantom {
+    background-color: rgba(229, 57, 53, 0.78);
+    color: #ffffff;
+}
+
+.antelope-pill-phase {
+    background-color: rgba(251, 140, 0, 0.65);
+    color: #ffffff;
+}
+
+.antelope-pill-disabled {
+    opacity: 0.35;
+}

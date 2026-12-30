@@ -1,0 +1,59 @@
+.tray-drawer-box {
+    spacing: 3px;
+}
+
+.tray-drawer-icon {
+    color: rgba(255, 255, 255, 0.80);
+}
+
+.tray-drawer-open .tray-drawer-icon {
+    color: #4dd0e1;
+}
+
+.tray-drawer-count {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.75);
+    padding: 0 2px;
+}
+
+.tray-drawer-open .tray-drawer-count {
+    color: #4dd0e1;
+}
+
+.tray-drawer-section-title {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 4px 14px 2px 14px;
+}
+
+.tray-drawer-row {
+    spacing: 10px;
+    padding: 2px 4px;
+    min-width: 230px;
+}
+
+.tray-drawer-app-name {
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.tray-drawer-empty {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.85em;
+    padding: 6px 14px;
+}
+
+.tray-drawer-open-btn {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.10);
+    font-size: 0.78em;
+    font-weight: 600;
+}
+
+.tray-drawer-open-btn:hover {
+    background-color: rgba(77, 208, 225, 0.35);
+    color: #ffffff;
+}

@@ -1,0 +1,12 @@
+{
+  "uuid": "wiz-control@jnabeatz.local",
+  "name": "WiZ Control",
+  "description": "Widget de barra superior para controlar bombillas WiZ en red local",
+  "shell-version": [
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "version": 1
+}

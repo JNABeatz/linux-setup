@@ -21,10 +21,16 @@ linux-setup/
     ├── zsh/
     │   ├── .zshrc             # Aliases, plugins y variables de entorno
     │   └── .p10k.zsh          # Prompt de Powerlevel10k (incluye Git y root)
-    └── gnome/
-        ├── gnome-shell.css    # Barra superior transparente, menús y dock traslúcido
-        ├── space-bar.css      # Puntitos y píldora azul de escritorios
-        └── burn-my-windows.conf # Efecto Glide sutil al abrir/cerrar ventanas
+    ├── gnome/
+    │   ├── gnome-shell.css    # Barra superior transparente, menús y dock traslúcido
+    │   ├── space-bar.css      # Puntitos y píldora azul de escritorios
+    │   ├── burn-my-windows.conf # Efecto Glide sutil al abrir/cerrar ventanas
+    │   └── extensions/        # Extensiones propias de barra superior
+    │       ├── tray-drawer@jnabeatz.local/      # Desplegable de apps en segundo plano (derecha)
+    │       ├── antelope-control@jnabeatz.local/ # Widget para Antelope Zen Go (vía antelope-ctl)
+    │       └── wiz-control@jnabeatz.local/      # Widget para bombillas WiZ en red local
+    └── udev/
+        └── 70-antelope.rules  # Permisos hidraw para interfaces Antelope Audio (23e5)
 ```
 
 ## Uso en un Linux recién instalado (sin `git`)
@@ -81,3 +87,11 @@ También puedes ejecutar partes sueltas:
 - **Just Perfection** (sin botón Actividades, animaciones a `0.6x`).
 - **Burn My Windows** (`Glide` sutil de `220 ms`) y **Compiz windows effect** suave al mover ventanas.
 - **Dash to Dock** traslúcido (`0.25`) con puntos indicadores en `#5d99d6`.
+- **Extensiones propias de barra superior** (`config/gnome/extensions/`):
+  - **Tray Drawer**: recoge los iconos `appindicator-*` de segundo plano en un desplegable vertical situado a la derecha del todo.
+  - **Antelope Control**: control de salidas, previos y reloj de la Zen Go Synergy Core vía `antelope-ctl` (se activa automáticamente si existe `~/.config/antelope-ctl/webui.env`). Para dar permisos a `/dev/hidraw*`:
+    ```bash
+    sudo cp config/udev/70-antelope.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger --action=add --subsystem-match=hidraw
+    ```
+  - **WiZ Control**: control rápido de bombillas WiZ en red local (se activa automáticamente si existe `~/.local/bin/wiz`).
+- Desactiva `focus-timer@focustimerhq.github.io` (Pomodoro) si estuviera instalado.
