@@ -18,6 +18,14 @@
     color: rgba(255, 255, 255, 0.45);
 }
 
+.antelope-phantom-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: #ff3b30;
+    margin-right: 1px;
+}
+
 .antelope-panel-label {
     font-size: 0.9em;
     font-weight: 600;
@@ -25,15 +33,22 @@
 
 .antelope-subtitle {
     color: rgba(255, 255, 255, 0.68);
-    font-size: 0.85em;
+    font-size: 0.84em;
+    padding: 2px 14px 4px 14px;
+}
+
+.antelope-subtitle-warn {
+    color: #ffd54f;
+    font-size: 0.84em;
+    font-weight: 600;
     padding: 2px 14px 4px 14px;
 }
 
 .antelope-section-title {
-    font-size: 0.8em;
+    font-size: 0.78em;
     font-weight: 700;
     color: rgba(255, 255, 255, 0.55);
-    padding: 5px 14px 2px 14px;
+    padding: 4px 14px 2px 14px;
 }
 
 .antelope-strip-header {
@@ -42,39 +57,74 @@
 }
 
 .antelope-strip-name {
-    font-size: 0.88em;
+    font-size: 0.86em;
     font-weight: 600;
 }
 
 .antelope-strip-value {
-    font-size: 0.85em;
+    font-size: 0.82em;
     font-weight: 600;
     color: rgba(255, 255, 255, 0.82);
-    min-width: 54px;
+    min-width: 56px;
     text-align: right;
 }
 
 .antelope-slider-row {
     spacing: 8px;
-    padding: 2px 14px 4px 14px;
-    min-width: 280px;
+    padding: 2px 14px 2px 14px;
+    min-width: 300px;
+}
+
+.antelope-meter-col {
+    spacing: 2px;
+    padding: 0 14px 4px 38px;
+    min-width: 260px;
+}
+
+.antelope-meter-track {
+    height: 4px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.antelope-meter-fill-ok {
+    height: 4px;
+    border-radius: 999px;
+    background-color: #4caf50;
+}
+
+.antelope-meter-fill-warn {
+    height: 4px;
+    border-radius: 999px;
+    background-color: #ffd54f;
+}
+
+.antelope-meter-fill-hot {
+    height: 4px;
+    border-radius: 999px;
+    background-color: #ef5350;
 }
 
 .antelope-btn-row {
-    spacing: 6px;
-    padding: 2px 14px 5px 14px;
+    spacing: 5px;
+    padding: 2px 14px 4px 14px;
 }
 
 .antelope-pill-btn {
     padding: 3px 9px;
     border-radius: 999px;
     background-color: rgba(255, 255, 255, 0.10);
-    font-size: 0.8em;
+    font-size: 0.79em;
     font-weight: 600;
 }
 
 .antelope-pill-btn:hover {
     background-color: rgba(255, 255, 255, 0.22);
+}
+
+.antelope-pill-small {
+    padding: 2px 7px;
+    font-size: 0.75em;
 }
 
 .antelope-pill-active {
@@ -87,13 +137,18 @@
     color: #ffffff;
 }
 
+.antelope-pill-solo {
+    background-color: rgba(255, 213, 79, 0.75);
+    color: #111111;
+}
+
 .antelope-pill-dim {
     background-color: rgba(255, 213, 79, 0.55);
     color: #111111;
 }
 
 .antelope-pill-phantom {
-    background-color: rgba(229, 57, 53, 0.78);
+    background-color: rgba(229, 57, 53, 0.85);
     color: #ffffff;
 }
 
@@ -104,4 +159,25 @@
 
 .antelope-pill-disabled {
     opacity: 0.35;
+}
+
+.antelope-mix-row {
+    spacing: 6px;
+    padding: 2px 14px;
+    min-width: 310px;
+}
+
+.antelope-mix-label {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.82);
+    min-width: 96px;
+    max-width: 96px;
+}
+
+.antelope-mix-val {
+    font-size: 0.76em;
+    color: rgba(255, 255, 255, 0.65);
+    min-width: 40px;
+    text-align: right;
 }
