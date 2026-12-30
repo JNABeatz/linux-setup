@@ -45,7 +45,7 @@ function makeAppIconWidget(statusIcon) {
 const TrayDrawerButton = GObject.registerClass(
 class TrayDrawerButton extends PanelMenu.Button {
     _init() {
-        super._init(0.5, 'Tray Drawer', false);
+        super._init(1.0, 'Tray Drawer', false);
 
         this._box = new St.BoxLayout({
             style_class: 'tray-drawer-box',
@@ -163,6 +163,8 @@ export default class TrayDrawerExtension extends Extension {
                     icon.container.hide();
                     this._hiddenContainers.add(icon.container);
                 }
+                if (this._button && !this._button.menu.isOpen)
+                    this._rebuildMenu();
                 return GLib.SOURCE_REMOVE;
             });
             this._delayIds.set(icon, id);
@@ -209,6 +211,9 @@ export default class TrayDrawerExtension extends Extension {
 
         this._placeDrawer();
         this._button.updateState(this._button.menu.isOpen, activeCount);
+        // Keep the menu populated so GNOME Shell's PopupMenu.open() never skips opening.
+        if (!this._button.menu.isOpen)
+            this._rebuildMenu();
     }
 
     _openAppMenu(icon) {
