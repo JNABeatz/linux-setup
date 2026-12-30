@@ -45,7 +45,7 @@ function makeAppIconWidget(statusIcon) {
 const TrayDrawerButton = GObject.registerClass(
 class TrayDrawerButton extends PanelMenu.Button {
     _init() {
-        super._init(1.0, 'Tray Drawer', false);
+        super._init(0.5, 'Tray Drawer', false);
 
         this._box = new St.BoxLayout({
             style_class: 'tray-drawer-box',
@@ -187,8 +187,17 @@ export default class TrayDrawerExtension extends Extension {
         try {
             const kids = this._rightBox.get_children();
             const dIdx = kids.indexOf(drawerContainer);
-            if (dIdx !== -1 && dIdx !== kids.length - 1)
+            const qsContainer = Main.panel.statusArea.quickSettings?.container;
+            const qsIdx = qsContainer && qsContainer.get_parent() === this._rightBox
+                ? kids.indexOf(qsContainer)
+                : -1;
+
+            if (qsIdx !== -1) {
+                if (dIdx !== -1 && dIdx !== qsIdx - 1)
+                    this._rightBox.set_child_below_sibling(drawerContainer, qsContainer);
+            } else if (dIdx !== -1 && dIdx !== kids.length - 1) {
                 this._rightBox.set_child_at_index(drawerContainer, kids.length - 1);
+            }
         } finally {
             this._reordering = false;
         }
